@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-20T08:24:37+00:00",
+ "checked_at": "2026-11-21T08:17:25+00:00",
  "products": {
   "1478": {
    "active_to": "2026-12-31",
@@ -59,7 +59,7 @@
   },
   "1488": {
    "active_to": "2026-12-31",
-   "free": 158,
+   "free": 157,
    "image": "https://adamall.com/loyalty-media/1-1205-rewards-images/270/1772535971_Kepler%206u1%20USB%20Punja%C3%84%C2%8D.jpg",
    "name": "Kepler 6u1 USB Punjač",
    "points": 400,
@@ -67,7 +67,7 @@
   },
   "1489": {
    "active_to": "2026-12-31",
-   "free": 225,
+   "free": 224,
    "image": "https://adamall.com/loyalty-media/1-1206-rewards-images/270/1772536227_Blossom%20Termos%20%C3%85%C2%A0olja.jpg",
    "name": "Blossom Termos Šolja",
    "points": 500,
@@ -75,7 +75,7 @@
   },
   "1490": {
    "active_to": "2026-12-31",
-   "free": 233,
+   "free": 231,
    "image": "https://adamall.com/loyalty-media/1-1207-rewards-images/270/1772536409_Mambo%20Zvu%C3%84%C2%8Dnik.jpg",
    "name": "Mambo Zvučnik",
    "points": 500,
@@ -83,7 +83,7 @@
   },
   "1491": {
    "active_to": "2026-12-31",
-   "free": 103,
+   "free": 101,
    "image": "https://adamall.com/loyalty-media/1-1208-rewards-images/270/1772537690_Chill%20posuda%20za%20hranu.jpg",
    "name": "Chill posuda za hranu",
    "points": 600,
@@ -139,7 +139,7 @@
   },
   "1501": {
    "active_to": "2026-12-31",
-   "free": 0,
+   "free": 1,
    "image": "https://adamall.com/loyalty-media/1-1218-rewards-images/270/1775136855_Apple%20iPhone%2016%20128GB%20-%20Black.jpg",
    "name": "Apple iPhone 16 128GB - Black",
    "points": 4500,
@@ -187,7 +187,7 @@
   },
   "1508": {
    "active_to": "2026-12-31",
-   "free": 0,
+   "free": 1,
    "image": "https://adamall.com/loyalty-media/1-1224-rewards-images/270/1777981784_XIAOMI%20Redmi%20Note%2014%20PRO%208256GB.jpg",
    "name": "XIAOMI Redmi Note 14 PRO 8/256GB",
    "points": 2500,
