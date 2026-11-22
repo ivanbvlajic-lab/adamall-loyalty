@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-21T08:17:25+00:00",
+ "checked_at": "2026-11-22T08:17:11+00:00",
  "products": {
   "1478": {
    "active_to": "2026-12-31",
@@ -35,7 +35,7 @@
   },
   "1482": {
    "active_to": "2026-12-31",
-   "free": 419,
+   "free": 416,
    "image": "https://adamall.com/loyalty-media/1-1199-rewards-images/270/1769456969_Termos%20Flow%20500ml.jpg",
    "name": "Termos Flow 500ml",
    "points": 750,
@@ -51,7 +51,7 @@
   },
   "1484": {
    "active_to": "2026-12-31",
-   "free": 523,
+   "free": 522,
    "image": "https://adamall.com/loyalty-media/1-1201-rewards-images/270/1769458174_Sportska%20boca%20400%20ml%20-%20CAMPUS.jpg",
    "name": "Sportska boca 400 ml - CAMPUS",
    "points": 300,
@@ -67,7 +67,7 @@
   },
   "1489": {
    "active_to": "2026-12-31",
-   "free": 224,
+   "free": 223,
    "image": "https://adamall.com/loyalty-media/1-1206-rewards-images/270/1772536227_Blossom%20Termos%20%C3%85%C2%A0olja.jpg",
    "name": "Blossom Termos Šolja",
    "points": 500,
@@ -75,7 +75,7 @@
   },
   "1490": {
    "active_to": "2026-12-31",
-   "free": 231,
+   "free": 230,
    "image": "https://adamall.com/loyalty-media/1-1207-rewards-images/270/1772536409_Mambo%20Zvu%C3%84%C2%8Dnik.jpg",
    "name": "Mambo Zvučnik",
    "points": 500,
@@ -91,7 +91,7 @@
   },
   "1492": {
    "active_to": "2026-12-31",
-   "free": 185,
+   "free": 184,
    "image": "https://adamall.com/loyalty-media/1-1209-rewards-images/270/1772537870_Gambitt%20Drveni%20%C3%85%C2%A0ah.jpg",
    "name": "Gambitt Šah (plastične figurice - kartonska tabla)",
    "points": 800,
@@ -139,7 +139,7 @@
   },
   "1501": {
    "active_to": "2026-12-31",
-   "free": 1,
+   "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1218-rewards-images/270/1775136855_Apple%20iPhone%2016%20128GB%20-%20Black.jpg",
    "name": "Apple iPhone 16 128GB - Black",
    "points": 4500,
