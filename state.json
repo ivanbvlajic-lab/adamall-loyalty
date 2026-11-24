@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-23T08:42:38+00:00",
+ "checked_at": "2026-11-24T08:32:56+00:00",
  "products": {
   "1478": {
    "active_to": "2026-12-31",
@@ -35,7 +35,7 @@
   },
   "1482": {
    "active_to": "2026-12-31",
-   "free": 416,
+   "free": 415,
    "image": "https://adamall.com/loyalty-media/1-1199-rewards-images/270/1769456969_Termos%20Flow%20500ml.jpg",
    "name": "Termos Flow 500ml",
    "points": 750,
@@ -59,7 +59,7 @@
   },
   "1488": {
    "active_to": "2026-12-31",
-   "free": 156,
+   "free": 155,
    "image": "https://adamall.com/loyalty-media/1-1205-rewards-images/270/1772535971_Kepler%206u1%20USB%20Punja%C3%84%C2%8D.jpg",
    "name": "Kepler 6u1 USB Punjač",
    "points": 400,
@@ -75,7 +75,7 @@
   },
   "1490": {
    "active_to": "2026-12-31",
-   "free": 229,
+   "free": 228,
    "image": "https://adamall.com/loyalty-media/1-1207-rewards-images/270/1772536409_Mambo%20Zvu%C3%84%C2%8Dnik.jpg",
    "name": "Mambo Zvučnik",
    "points": 500,
@@ -83,7 +83,7 @@
   },
   "1491": {
    "active_to": "2026-12-31",
-   "free": 101,
+   "free": 100,
    "image": "https://adamall.com/loyalty-media/1-1208-rewards-images/270/1772537690_Chill%20posuda%20za%20hranu.jpg",
    "name": "Chill posuda za hranu",
    "points": 600,
