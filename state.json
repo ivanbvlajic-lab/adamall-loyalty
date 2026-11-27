@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-26T08:35:12+00:00",
+ "checked_at": "2026-11-27T08:34:19+00:00",
  "products": {
   "1478": {
    "active_to": "2026-12-31",
@@ -51,7 +51,7 @@
   },
   "1484": {
    "active_to": "2026-12-31",
-   "free": 517,
+   "free": 516,
    "image": "https://adamall.com/loyalty-media/1-1201-rewards-images/270/1769458174_Sportska%20boca%20400%20ml%20-%20CAMPUS.jpg",
    "name": "Sportska boca 400 ml - CAMPUS",
    "points": 300,
@@ -83,7 +83,7 @@
   },
   "1491": {
    "active_to": "2026-12-31",
-   "free": 97,
+   "free": 95,
    "image": "https://adamall.com/loyalty-media/1-1208-rewards-images/270/1772537690_Chill%20posuda%20za%20hranu.jpg",
    "name": "Chill posuda za hranu",
    "points": 600,
