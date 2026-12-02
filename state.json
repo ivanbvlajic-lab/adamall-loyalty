@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-01T09:49:04+00:00",
+ "checked_at": "2026-12-02T09:41:05+00:00",
  "products": {
   "1478": {
    "active_to": "2026-12-31",
@@ -59,7 +59,7 @@
   },
   "1488": {
    "active_to": "2026-12-31",
-   "free": 150,
+   "free": 149,
    "image": "https://adamall.com/loyalty-media/1-1205-rewards-images/270/1772535971_Kepler%206u1%20USB%20Punja%C3%84%C2%8D.jpg",
    "name": "Kepler 6u1 USB Punjač",
    "points": 400,
@@ -83,7 +83,7 @@
   },
   "1491": {
    "active_to": "2026-12-31",
-   "free": 83,
+   "free": 80,
    "image": "https://adamall.com/loyalty-media/1-1208-rewards-images/270/1772537690_Chill%20posuda%20za%20hranu.jpg",
    "name": "Chill posuda za hranu",
    "points": 600,
@@ -127,7 +127,7 @@
    "image": "https://adamall.com/loyalty-media/1-1215-rewards-images/270/1773050818_Samsung%20UE43U8072FUXXH%20uhd%204K%20Televizor.jpg",
    "name": "Samsung UE43U8072FUXXH uhd 4K Televizor",
    "points": 3500,
-   "quantity": 4
+   "quantity": 5
   },
   "1500": {
    "active_to": "2026-12-31",
