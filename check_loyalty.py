@@ -2,20 +2,24 @@
 """
 Ada Mall Loyalty monitor.
 
-Jednom dnevno cita javni API loyalty programa Ada Mall-a, poredi sa jucerasnjim
-stanjem (state.json) i salje email ako se kod proizvoda od MIN_POINTS+ bodova:
+Na svakih ~30 min cita javni API loyalty programa Ada Mall-a, poredi sa prethodnim
+stanjem (state.json) i javlja ako se kod proizvoda od MIN_POINTS+ bodova:
   - pojavio NOVI proizvod, ili
-  - desila DOPUNA zaliha (rasprodat proizvod ponovo ima slobodnih komada,
-    ili je ukupna kolicina povecana).
+  - povecao broj slobodnih komada (dopuna zaliha ili otkazana rezervacija).
 
-Ako nema promena, mail se ne salje.
+Obavestenja:
+  - push na telefon (ntfy) - samo kad ima bar jedan proizvod koji JE dostupan
+  - mail - za svaku promenu (i za nove proizvode koji su vec rasprodati)
 
-Potrebne env promenljive (GitHub Secrets):
-  GMAIL_USER          - tvoja Gmail adresa (sa nje se salje)
+Ako sajt privremeno ne odgovori (npr. 403), tiho se pokusava na sledecoj proveri;
+obavestenje o gresci stize tek posle FAIL_ALERT_AFTER uzastopnih neuspeha.
+
+Env promenljive (GitHub Secrets):
+  GMAIL_USER          - Gmail adresa sa koje se salje
   GMAIL_APP_PASSWORD  - Gmail "App password" (16 znakova)
-  MAIL_TO             - (opciono) primalac; podrazumevano isto sto i GMAIL_USER
-Opciono:
-  MIN_POINTS          - prag bodova (podrazumevano 1000, ukljucivo)
+  MAIL_TO             - (opciono) primalac; podrazumevano GMAIL_USER
+  NTFY_TOPIC          - (opciono) ime ntfy teme za push na telefon
+  MIN_POINTS          - (opciono) prag bodova, podrazumevano 1000 (ukljucivo)
 """
 
 import html
@@ -23,9 +27,9 @@ import json
 import os
 import smtplib
 import sys
+import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
@@ -33,13 +37,17 @@ from pathlib import Path
 API_URL = "https://adamall.com/loyalty/api/v2/public/business/details/1/active-program"
 PAGE_URL = "https://adamall.com/loyalty/"
 MEDIA_BASE = "https://adamall.com/loyalty-media/"
+NTFY_URL = "https://ntfy.sh/"
 STATE_FILE = Path(__file__).with_name("state.json")
 MIN_POINTS = int(os.environ.get("MIN_POINTS", "1000"))
+FAIL_ALERT_AFTER = 4          # 4 uzastopna neuspeha (~2 sata) -> jedno upozorenje
+FETCH_ATTEMPTS = 3            # pokusaja u okviru jedne provere
+FETCH_RETRY_WAIT = 15         # sekundi izmedju pokusaja
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+        "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
     ),
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "sr-RS,sr;q=0.9,en;q=0.8",
@@ -49,9 +57,18 @@ HEADERS = {
 
 # ---------------------------------------------------------------- fetch/parse
 def fetch_program() -> dict:
-    req = urllib.request.Request(API_URL, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    last_err = None
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        try:
+            req = urllib.request.Request(API_URL, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as e:
+            last_err = e
+            print(f"Pokušaj {attempt}/{FETCH_ATTEMPTS} nije uspeo: {e!r}")
+            if attempt < FETCH_ATTEMPTS:
+                time.sleep(FETCH_RETRY_WAIT)
+    raise last_err
 
 
 def thumb_url(reward: dict) -> str | None:
@@ -65,10 +82,10 @@ def thumb_url(reward: dict) -> str | None:
 
 
 def parse_products(program: dict) -> dict:
-    """Vraca {id: {...}} za sve aktivne proizvode (bez filtera po bodovima)."""
+    """Vraca {id: {...}} za aktivne proizvode od MIN_POINTS+ bodova."""
     rewards = program.get("rewards")
     if not isinstance(rewards, list):
-        raise ValueError("API odgovor nema listu 'rewards' - format se mozda promenio.")
+        raise ValueError("API odgovor nema listu 'rewards' - format se možda promenio.")
     out = {}
     for r in rewards:
         if not r.get("enabled", True):
@@ -76,6 +93,8 @@ def parse_products(program: dict) -> dict:
         pts = (r.get("points_amount") or {}).get("points")
         if pts is None:
             pts = r.get("points") or 0
+        if int(pts) < MIN_POINTS:
+            continue
         out[str(r["id"])] = {
             "name": (r.get("name") or "").strip(),
             "points": int(pts),
@@ -96,13 +115,17 @@ def diff(old: dict, new: dict) -> tuple[list, list]:
         prev = old.get(pid)
         if prev is None:
             new_items.append(p)
-        elif p["free"] > 0 and (prev["free"] == 0 or p["quantity"] > prev["quantity"]):
-            restocked.append({**p, "prev_free": prev["free"]})
+        elif p["free"] > prev.get("free", 0):
+            restocked.append({**p, "prev_free": prev.get("free", 0)})
     key = lambda x: (-x["points"], x["name"])
     return sorted(new_items, key=key), sorted(restocked, key=key)
 
 
-# ---------------------------------------------------------------- email
+# ---------------------------------------------------------------- formatting
+def fmt_pts(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
 def _row(p: dict, extra: str = "") -> str:
     img = (
         f'<img src="{html.escape(p["image"])}" width="90" style="border-radius:6px">'
@@ -124,10 +147,6 @@ def _row(p: dict, extra: str = "") -> str:
     )
 
 
-def fmt_pts(n: int) -> str:
-    return f"{n:,}".replace(",", ".")
-
-
 def _section(title: str, rows: list[str]) -> str:
     if not rows:
         return ""
@@ -146,12 +165,12 @@ def build_report(new_items, restocked) -> tuple[str, str]:
     subject = f"Ada Mall loyalty: {', '.join(parts)} ({fmt_pts(MIN_POINTS)}+ bodova)"
     body = (
         '<div style="font-family:Arial,sans-serif;max-width:620px">'
-        f"<p>Promene na Ada Mall loyalty stranici u odnosu na juče "
+        f"<p>Promene na Ada Mall loyalty stranici od prethodne provere "
         f"(proizvodi od {fmt_pts(MIN_POINTS)} i više bodova):</p>"
         + _section("🆕 Novi proizvodi", [_row(p) for p in new_items])
         + _section(
-            "🔄 Dopunjene zalihe",
-            [_row(p, f' <span style="color:#666">(juče: {p["prev_free"]})</span>') for p in restocked],
+            "🔄 Vraćeni / dopunjeni",
+            [_row(p, f' <span style="color:#666">(pre: {p["prev_free"]})</span>') for p in restocked],
         )
         + f'<p style="margin-top:20px"><a href="{PAGE_URL}">Otvori loyalty stranicu →</a></p>'
         "</div>"
@@ -159,31 +178,34 @@ def build_report(new_items, restocked) -> tuple[str, str]:
     return subject, body
 
 
-def build_baseline_report(products: dict) -> tuple[str, str]:
-    big = sorted(
-        (p for p in products.values() if p["points"] >= MIN_POINTS),
-        key=lambda x: (-x["points"], x["name"]),
-    )
-    subject = "Ada Mall loyalty: praćenje pokrenuto"
-    body = (
-        '<div style="font-family:Arial,sans-serif;max-width:620px">'
-        "<p>Praćenje je uspešno pokrenuto. Od sutra stiže mail samo kada se pojavi "
-        f"novi proizvod ili dopuna zaliha za proizvode od {fmt_pts(MIN_POINTS)}+ bodova.</p>"
-        f"<p>Trenutno stanje ({len(big)} proizvoda od {fmt_pts(MIN_POINTS)}+ bodova):</p>"
-        + f'<table style="border-collapse:collapse">{"".join(_row(p) for p in big)}</table>'
-        + f'<p style="margin-top:20px"><a href="{PAGE_URL}">Otvori loyalty stranicu →</a></p>'
-        "</div>"
-    )
-    return subject, body
+def build_push(new_items, restocked) -> dict | None:
+    """Push samo za proizvode koji su trenutno dostupni."""
+    avail = [("🆕", p) for p in new_items if p["free"] > 0] + \
+            [("🔄", p) for p in restocked if p["free"] > 0]
+    if not avail:
+        return None
+    lines = [f'{tag} {p["name"]} — {fmt_pts(p["points"])} b. — {p["free"]} kom.' for tag, p in avail]
+    title = ("Ada Mall: " + avail[0][1]["name"])[:120] if len(avail) == 1 \
+        else f"Ada Mall: {len(avail)} proizvoda dostupno"
+    msg = {
+        "title": title,
+        "message": "\n".join(lines),
+        "priority": 5,
+        "tags": ["shopping_cart"],
+        "click": PAGE_URL,
+    }
+    if avail[0][1].get("image"):
+        msg["attach"] = avail[0][1]["image"]
+    return msg
 
 
+# ---------------------------------------------------------------- send
 def send_mail(subject: str, html_body: str) -> None:
     user = os.environ.get("GMAIL_USER")
     pwd = os.environ.get("GMAIL_APP_PASSWORD")
     to = os.environ.get("MAIL_TO") or user
     if not user or not pwd:
-        print("!! GMAIL_USER / GMAIL_APP_PASSWORD nisu podešeni - mail nije poslat.")
-        print(subject)
+        print(f"!! Gmail nije podešen - mail nije poslat: {subject}")
         return
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
@@ -196,35 +218,76 @@ def send_mail(subject: str, html_body: str) -> None:
     print(f"Mail poslat na {to}: {subject}")
 
 
-# ---------------------------------------------------------------- main
-def main() -> int:
+def send_push(msg: dict) -> None:
+    topic = (os.environ.get("NTFY_TOPIC") or "").strip()
+    if not topic:
+        print(f"!! NTFY_TOPIC nije podešen - push nije poslat: {msg['title']}")
+        return
+    data = json.dumps({"topic": topic, **msg}).encode("utf-8")
+    req = urllib.request.Request(NTFY_URL, data=data, headers={"Content-Type": "application/json"})
     try:
-        products = parse_products(fetch_program())
-    except Exception as e:  # mreža, blokada, promena formata
-        print(f"!! Greška pri čitanju API-ja: {e!r}")
-        send_mail(
-            "Ada Mall loyalty: provera nije uspela",
-            f"<p>Današnja provera nije uspela:</p><pre>{html.escape(repr(e))}</pre>"
-            "<p>Stanje od juče je sačuvano; sutra se pokušava ponovo.</p>",
-        )
-        return 1
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            print(f"Push poslat ({resp.status}): {msg['title']}")
+    except Exception as e:  # push ne sme da obori proveru
+        print(f"!! Push nije uspeo: {e!r}")
 
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+# ---------------------------------------------------------------- state
+def load_state() -> dict | None:
     if not STATE_FILE.exists():
-        send_mail(*build_baseline_report(products))
-    else:
-        old = json.loads(STATE_FILE.read_text("utf-8")).get("products", {})
-        new_items, restocked = diff(old, products)
-        print(f"Proizvoda ukupno: {len(products)} | novi: {len(new_items)} | dopune: {len(restocked)}")
-        if new_items or restocked:
-            send_mail(*build_report(new_items, restocked))
-        else:
-            print("Nema promena - mail se ne šalje.")
+        return None
+    return json.loads(STATE_FILE.read_text("utf-8"))
 
+
+def save_state(products: dict, fail_count: int) -> None:
     STATE_FILE.write_text(
-        json.dumps({"checked_at": now, "products": products}, ensure_ascii=False, indent=1, sort_keys=True),
+        json.dumps({"fail_count": fail_count, "products": products},
+                   ensure_ascii=False, indent=1, sort_keys=True) + "\n",
         "utf-8",
     )
+
+
+# ---------------------------------------------------------------- main
+def main() -> int:
+    state = load_state()
+    old_products = (state or {}).get("products", {})
+    fail_count = int((state or {}).get("fail_count", 0))
+
+    try:
+        products = parse_products(fetch_program())
+    except Exception as e:
+        fail_count += 1
+        print(f"!! Provera nije uspela ({fail_count}. put zaredom): {e!r}")
+        if fail_count == FAIL_ALERT_AFTER:
+            send_mail(
+                "Ada Mall loyalty: provere ne uspevaju",
+                f"<p>Poslednje {FAIL_ALERT_AFTER} provere zaredom nisu uspele "
+                f"(oko {FAIL_ALERT_AFTER // 2} sata). Poslednja greška:</p>"
+                f"<pre>{html.escape(repr(e))}</pre>"
+                "<p>Monitor nastavlja da pokušava na svakih 30 minuta. "
+                "Novi mail o grešci stiže tek ako provere ponovo prorade pa opet stanu.</p>",
+            )
+            send_push({"title": "Ada Mall monitor: provere ne uspevaju",
+                       "message": f"{FAIL_ALERT_AFTER} neuspeha zaredom: {e!r}"[:300],
+                       "priority": 3, "tags": ["warning"]})
+        if state is not None:
+            save_state(old_products, fail_count)
+        return 0  # privremena greska - ne obara workflow (nema GitHub "failed" mailova)
+
+    if state is None:
+        print(f"Prvo pokretanje - zapamćeno {len(products)} proizvoda, obaveštenja od sledeće provere.")
+    else:
+        new_items, restocked = diff(old_products, products)
+        print(f"Proizvoda {fmt_pts(MIN_POINTS)}+: {len(products)} | novi: {len(new_items)} | vraćeni: {len(restocked)}")
+        if new_items or restocked:
+            push = build_push(new_items, restocked)
+            if push:
+                send_push(push)
+            send_mail(*build_report(new_items, restocked))
+        else:
+            print("Nema promena.")
+
+    save_state(products, 0)
     return 0
 
 
