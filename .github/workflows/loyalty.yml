@@ -2,12 +2,16 @@ name: Ada Mall loyalty monitor
 
 on:
   schedule:
-    # 07:15 UTC = 08:15 po beogradskom zimskom vremenu (09:15 leti)
-    - cron: "15 7 * * *"
+    # na svakih 30 min, 24/7 (u :07 i :37 svakog sata)
+    - cron: "7,37 * * * *"
   workflow_dispatch: {}   # dugme "Run workflow" za ručno pokretanje
 
 permissions:
-  contents: write         # da sačuva state.json (jučerašnje stanje) u repo
+  contents: write         # da sačuva state.json (prethodno stanje) u repo
+  actions: write          # da se workflow sam isključi posle poslednjeg dana
+
+env:
+  LAST_DAY: "20261231"    # poslednji dan praćenja (bodovi ističu)
 
 concurrency:
   group: loyalty-monitor
@@ -16,27 +20,39 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - name: Da li je praćenje završeno?
+        id: end
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(TZ=Europe/Belgrade date +%Y%m%d)" -gt "$LAST_DAY" ]; then
+            echo "Prošao je $LAST_DAY - praćenje se gasi."
+            gh workflow disable loyalty.yml --repo "${{ github.repository }}"
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - uses: actions/checkout@v6
+        if: steps.end.outputs.done != 'true'
 
       - name: Proveri loyalty stranicu
+        if: steps.end.outputs.done != 'true'
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MIN_POINTS: "1000"
-        run: python check_loyalty.py
+        run: python3 check_loyalty.py
 
-      - name: Sačuvaj današnje stanje
-        if: always()
+      - name: Sačuvaj stanje
+        if: always() && steps.end.outputs.done != 'true'
         run: |
           git config user.name  "loyalty-bot"
           git config user.email "loyalty-bot@users.noreply.github.com"
           git add state.json || true
-          git diff --cached --quiet || git commit -m "Stanje $(date -u +%F)"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Stanje $(date -u +%F\ %H:%M)"
+            git push
+          fi
