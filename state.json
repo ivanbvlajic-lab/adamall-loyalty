@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-04T08:37:14+00:00",
+ "checked_at": "2026-12-05T08:22:49+00:00",
  "products": {
   "1478": {
    "active_to": "2026-12-31",
@@ -51,7 +51,7 @@
   },
   "1484": {
    "active_to": "2026-12-31",
-   "free": 507,
+   "free": 506,
    "image": "https://adamall.com/loyalty-media/1-1201-rewards-images/270/1769458174_Sportska%20boca%20400%20ml%20-%20CAMPUS.jpg",
    "name": "Sportska boca 400 ml - CAMPUS",
    "points": 300,
@@ -59,7 +59,7 @@
   },
   "1488": {
    "active_to": "2026-12-31",
-   "free": 147,
+   "free": 146,
    "image": "https://adamall.com/loyalty-media/1-1205-rewards-images/270/1772535971_Kepler%206u1%20USB%20Punja%C3%84%C2%8D.jpg",
    "name": "Kepler 6u1 USB Punjač",
    "points": 400,
@@ -67,7 +67,7 @@
   },
   "1489": {
    "active_to": "2026-12-31",
-   "free": 213,
+   "free": 211,
    "image": "https://adamall.com/loyalty-media/1-1206-rewards-images/270/1772536227_Blossom%20Termos%20%C3%85%C2%A0olja.jpg",
    "name": "Blossom Termos Šolja",
    "points": 500,
@@ -75,7 +75,7 @@
   },
   "1490": {
    "active_to": "2026-12-31",
-   "free": 222,
+   "free": 219,
    "image": "https://adamall.com/loyalty-media/1-1207-rewards-images/270/1772536409_Mambo%20Zvu%C3%84%C2%8Dnik.jpg",
    "name": "Mambo Zvučnik",
    "points": 500,
@@ -83,7 +83,7 @@
   },
   "1491": {
    "active_to": "2026-12-31",
-   "free": 76,
+   "free": 72,
    "image": "https://adamall.com/loyalty-media/1-1208-rewards-images/270/1772537690_Chill%20posuda%20za%20hranu.jpg",
    "name": "Chill posuda za hranu",
    "points": 600,
@@ -127,7 +127,7 @@
    "image": "https://adamall.com/loyalty-media/1-1215-rewards-images/270/1773050818_Samsung%20UE43U8072FUXXH%20uhd%204K%20Televizor.jpg",
    "name": "Samsung UE43U8072FUXXH uhd 4K Televizor",
    "points": 3500,
-   "quantity": 5
+   "quantity": 6
   },
   "1500": {
    "active_to": "2026-12-31",
@@ -135,7 +135,7 @@
    "image": "https://adamall.com/loyalty-media/1-1217-rewards-images/270/1775136745_Planetarni%20mikser%20Heinner%20HPM-1500XMC-V2%20-%20Kuhinjski%20Robot.jpg",
    "name": "Planetarni mikser Heinner HPM-1500XMC-V2 - Kuhinjski Robot",
    "points": 3000,
-   "quantity": 12
+   "quantity": 15
   },
   "1501": {
    "active_to": "2026-12-31",
@@ -159,7 +159,7 @@
    "image": "https://adamall.com/loyalty-media/1-1221-rewards-images/270/1775137558_SM-XllONZAAEUB%20TABB%20Samsung%20Galaxy%20Tab%20A9%2064GB%20Wi-Fi%20DE%20graphite.jpg",
    "name": "SM-XllONZAAEUB TABB Samsung Galaxy Tab A9 64GB Wi-Fi DE graphite",
    "points": 1500,
-   "quantity": 13
+   "quantity": 15
   },
   "1505": {
    "active_to": "2026-12-31",
@@ -167,7 +167,7 @@
    "image": "https://adamall.com/loyalty-media/1-1220-rewards-images/270/1775138531_Nespresso%20Vertuo%20POP%20aparat%20za%20kafu.jpg",
    "name": "Nespresso Vertuo POP aparat za kafu",
    "points": 1500,
-   "quantity": 8
+   "quantity": 10
   },
   "1506": {
    "active_to": "2026-12-31",
@@ -199,7 +199,7 @@
    "image": "https://adamall.com/loyalty-media/1-1225-rewards-images/270/1777981987_HEINNER%20Parna%20stanica%20za%20peglanje%20Tullype%207%20HIS-D3007IX.jpg",
    "name": "HEINNER Parna stanica za peglanje Tullype 7 HIS-D3007IX",
    "points": 2500,
-   "quantity": 4
+   "quantity": 6
   },
   "1510": {
    "active_to": "2026-12-31",
@@ -207,7 +207,7 @@
    "image": "https://adamall.com/loyalty-media/1-1226-rewards-images/270/1777982128_Automatska%20espresso%20ma%C3%85%C2%A1ina%20HEINNER%20Buongiorno%20HEMA-D20DBK.jpg",
    "name": "Automatska espresso mašina HEINNER Buongiorno HEMA-D20DBK",
    "points": 2500,
-   "quantity": 6
+   "quantity": 7
   },
   "1511": {
    "active_to": "2026-12-31",
@@ -223,7 +223,7 @@
    "image": "https://adamall.com/loyalty-media/1-1229-rewards-images/270/1782286944_HEINNER%20%20VertiGo%20HSVC-MBD25.9S%20-%20%C3%85%C2%A0tapni%20usisiva%C3%84%C2%8D.jpg",
    "name": "HEINNER  VertiGo HSVC-MBD25.9S - Štapni usisivač",
    "points": 1000,
-   "quantity": 8
+   "quantity": 12
   },
   "1514": {
    "active_to": "2026-12-31",
@@ -231,7 +231,7 @@
    "image": "https://adamall.com/loyalty-media/1-1230-rewards-images/270/1782287227_HEINNER%20%20HSF-Kl000DCWP%20Sokovnik%20Heinner%20PearlWhite.jpg",
    "name": "HEINNER  HSF-Kl000DCWP Sokovnik Heinner PearlWhite",
    "points": 1200,
-   "quantity": 5
+   "quantity": 12
   },
   "1515": {
    "active_to": "2026-12-31",
@@ -263,7 +263,7 @@
    "image": "https://adamall.com/loyalty-media/1-1237-rewards-images/270/1788854451_40874%20Tablet%20OSCAL%20Pad%2050%20Kids%2010.1%20HDA133P%20QC2%2B4GB64GB5100mAhWi-Fi8MPBlu.jpg",
    "name": "40874 Tablet OSCAL Pad 50 Kids 10.1 HD/A133P QC/2+4GB/64GB/5100mAh/Wi-Fi/8MP/Blu",
    "points": 900,
-   "quantity": 3
+   "quantity": 10
   },
   "1522": {
    "active_to": "2026-12-31",
@@ -280,6 +280,30 @@
    "name": "Set za IROBOT (set četki, valjak, kese i tečnost za čišćenje)",
    "points": 250,
    "quantity": 1
+  },
+  "1525": {
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1211-rewards-images/270/1773049713_Elektri%C3%84%C2%8Dni%20bokal%20sa%20filterom%20za%20%C3%84%C2%8Daj%20HEINNER%20HEK-TF2200GBK.jpg",
+   "name": "Električni bokal sa filterom za čaj HEINNER HEK-TF2200GBK",
+   "points": 900,
+   "quantity": 1
+  },
+  "1526": {
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1228-rewards-images/270/1780401633_Heinner%20HI-Robo%20HRVC-M33WH%20-%20Robot%20usisiva%C3%84%C2%8D.jpg",
+   "name": "Heinner HI-Robo HRVC-M33WH - Robot usisivač",
+   "points": 1800,
+   "quantity": 5
+  },
+  "1527": {
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1241-rewards-images/270/1796389164_Sony%20PlayStation%205%20Slim%20Digital%20Edition%20black%20white.jpg",
+   "name": "Sony PlayStation 5 Slim Digital Edition black white",
+   "points": 4000,
+   "quantity": 3
   }
  }
 }
