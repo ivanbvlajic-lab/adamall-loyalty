@@ -1,14 +1,6 @@
 {
- "checked_at": "2026-12-05T08:22:49+00:00",
+ "fail_count": 0,
  "products": {
-  "1478": {
-   "active_to": "2026-12-31",
-   "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1195-rewards-images/270/1768828365_Torba%20za%20plazu.jpg",
-   "name": "Torba za plažu - 2026",
-   "points": 150,
-   "quantity": 9
-  },
   "1479": {
    "active_to": "2026-12-31",
    "free": 0,
@@ -25,22 +17,6 @@
    "points": 3500,
    "quantity": 6
   },
-  "1481": {
-   "active_to": "2026-12-31",
-   "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1198-rewards-images/270/1768829535_Sportska%20boca%20700%20ml%20-%20transparentna.jpg",
-   "name": "Sportska boca, 700 ml - transparentna - 2026",
-   "points": 250,
-   "quantity": 1
-  },
-  "1482": {
-   "active_to": "2026-12-31",
-   "free": 406,
-   "image": "https://adamall.com/loyalty-media/1-1199-rewards-images/270/1769456969_Termos%20Flow%20500ml.jpg",
-   "name": "Termos Flow 500ml",
-   "points": 750,
-   "quantity": 450
-  },
   "1483": {
    "active_to": "2026-12-31",
    "free": 0,
@@ -48,62 +24,6 @@
    "name": "Beli Nespresso Vertuo PoP GCV2 EU",
    "points": 1500,
    "quantity": 1
-  },
-  "1484": {
-   "active_to": "2026-12-31",
-   "free": 506,
-   "image": "https://adamall.com/loyalty-media/1-1201-rewards-images/270/1769458174_Sportska%20boca%20400%20ml%20-%20CAMPUS.jpg",
-   "name": "Sportska boca 400 ml - CAMPUS",
-   "points": 300,
-   "quantity": 650
-  },
-  "1488": {
-   "active_to": "2026-12-31",
-   "free": 146,
-   "image": "https://adamall.com/loyalty-media/1-1205-rewards-images/270/1772535971_Kepler%206u1%20USB%20Punja%C3%84%C2%8D.jpg",
-   "name": "Kepler 6u1 USB Punjač",
-   "points": 400,
-   "quantity": 250
-  },
-  "1489": {
-   "active_to": "2026-12-31",
-   "free": 211,
-   "image": "https://adamall.com/loyalty-media/1-1206-rewards-images/270/1772536227_Blossom%20Termos%20%C3%85%C2%A0olja.jpg",
-   "name": "Blossom Termos Šolja",
-   "points": 500,
-   "quantity": 280
-  },
-  "1490": {
-   "active_to": "2026-12-31",
-   "free": 219,
-   "image": "https://adamall.com/loyalty-media/1-1207-rewards-images/270/1772536409_Mambo%20Zvu%C3%84%C2%8Dnik.jpg",
-   "name": "Mambo Zvučnik",
-   "points": 500,
-   "quantity": 280
-  },
-  "1491": {
-   "active_to": "2026-12-31",
-   "free": 72,
-   "image": "https://adamall.com/loyalty-media/1-1208-rewards-images/270/1772537690_Chill%20posuda%20za%20hranu.jpg",
-   "name": "Chill posuda za hranu",
-   "points": 600,
-   "quantity": 180
-  },
-  "1492": {
-   "active_to": "2026-12-31",
-   "free": 182,
-   "image": "https://adamall.com/loyalty-media/1-1209-rewards-images/270/1772537870_Gambitt%20Drveni%20%C3%85%C2%A0ah.jpg",
-   "name": "Gambitt Šah (plastične figurice - kartonska tabla)",
-   "points": 800,
-   "quantity": 200
-  },
-  "1493": {
-   "active_to": "2026-12-31",
-   "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1210-rewards-images/270/1772699151_PoP%20Blanko%20blanco.jpg",
-   "name": "Z** Kišobran uz pojedinačni račun preko 6.000,00 RSD - g2026",
-   "points": 50,
-   "quantity": 250
   },
   "1495": {
    "active_to": "2026-12-31",
@@ -209,14 +129,6 @@
    "points": 2500,
    "quantity": 7
   },
-  "1511": {
-   "active_to": "2026-12-31",
-   "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1227-rewards-images/270/1780401357_ELECTROLUX%20E5SI2-2AM%20care%20500%20Aqua%20Mint%20Pegla.jpg",
-   "name": "ELECTROLUX E5SI2-2AM care 500 Aqua Mint Pegla",
-   "points": 900,
-   "quantity": 6
-  },
   "1513": {
    "active_to": "2026-12-31",
    "free": 0,
@@ -232,14 +144,6 @@
    "name": "HEINNER  HSF-Kl000DCWP Sokovnik Heinner PearlWhite",
    "points": 1200,
    "quantity": 12
-  },
-  "1515": {
-   "active_to": "2026-12-31",
-   "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1231-rewards-images/270/1782289557_PoP%20letnji%20peskir.jpg",
-   "name": "Z** Letnji peškir uz pojedinačni račun preko 5.000,00 RSD - g2026",
-   "points": 41,
-   "quantity": 253
   },
   "1519": {
    "active_to": "2026-12-31",
@@ -257,36 +161,12 @@
    "points": 4000,
    "quantity": 1
   },
-  "1521": {
-   "active_to": "2026-12-31",
-   "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1237-rewards-images/270/1788854451_40874%20Tablet%20OSCAL%20Pad%2050%20Kids%2010.1%20HDA133P%20QC2%2B4GB64GB5100mAhWi-Fi8MPBlu.jpg",
-   "name": "40874 Tablet OSCAL Pad 50 Kids 10.1 HD/A133P QC/2+4GB/64GB/5100mAh/Wi-Fi/8MP/Blu",
-   "points": 900,
-   "quantity": 10
-  },
   "1522": {
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1238-rewards-images/270/1790168953_IROBOT%20Roomba%20Combo%20705%2B%20black.jpg",
    "name": "IROBOT Roomba Combo 705+ black",
    "points": 1500,
-   "quantity": 1
-  },
-  "1523": {
-   "active_to": "2026-12-31",
-   "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1239-rewards-images/270/1790169211_Set%20za%20IROBOT%20%28set%20%C3%84%C2%8Detki%2C%20valjak%2C%20kese%20i%20te%C3%84%C2%8Dnost%20za%20%C3%84%C2%8Di%C3%85%C2%A1%C3%84%C2%87enje%29.jpg",
-   "name": "Set za IROBOT (set četki, valjak, kese i tečnost za čišćenje)",
-   "points": 250,
-   "quantity": 1
-  },
-  "1525": {
-   "active_to": "2026-12-31",
-   "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1211-rewards-images/270/1773049713_Elektri%C3%84%C2%8Dni%20bokal%20sa%20filterom%20za%20%C3%84%C2%8Daj%20HEINNER%20HEK-TF2200GBK.jpg",
-   "name": "Električni bokal sa filterom za čaj HEINNER HEK-TF2200GBK",
-   "points": 900,
    "quantity": 1
   },
   "1526": {
