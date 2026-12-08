@@ -91,11 +91,11 @@
   },
   "1506": {
    "active_to": "2026-12-31",
-   "free": 0,
+   "free": 1,
    "image": "https://adamall.com/loyalty-media/1-1222-rewards-images/270/1777981540_Philips%20HR253400%20je%20ru%C3%84%C2%8Dni%20blender.jpg",
    "name": "Philips HR2534/00 je ručni blender",
    "points": 1000,
-   "quantity": 15
+   "quantity": 19
   },
   "1507": {
    "active_to": "2026-12-31",
@@ -184,6 +184,14 @@
    "name": "Sony PlayStation 5 Slim Digital Edition black white",
    "points": 4000,
    "quantity": 3
+  },
+  "1528": {
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1242-rewards-images/270/1796729568_Odeon%20vaucer.jpg",
+   "name": "ODEON Vaučer za putovanje u vrednosti od 117.000,00rsd",
+   "points": 5000,
+   "quantity": 1
   }
  }
 }
