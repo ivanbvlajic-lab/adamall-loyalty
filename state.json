@@ -200,6 +200,38 @@
    "name": "Under Armour / Vrednosni vaučer 10.000RSD - važi do 31.12.2026.",
    "points": 3000,
    "quantity": 22
+  },
+  "1531": {
+   "active_to": "2026-12-31",
+   "free": 3,
+   "image": "https://adamall.com/loyalty-media/1-1245-rewards-images/270/1797014643_Pre%C3%84%C2%8Di%C3%85%C2%A1%C3%84%C2%87iva%C3%84%C2%8D%20HEINNER%20HPA-488WIFI%20RE.jpg",
+   "name": "HR -  Prečišćivač HEINNER HPA-488WIFI RE",
+   "points": 1300,
+   "quantity": 3
+  },
+  "1533": {
+   "active_to": "2026-12-31",
+   "free": 18,
+   "image": "https://adamall.com/loyalty-media/1-1247-rewards-images/270/1797014837_Friteza%20na%20vruc%C3%8C%C2%81i%20vazduh%20Heinner%20SmartFry%20HAF-B6GREY1700.jpg",
+   "name": "HR -  Friteza na vrući vazduh Heinner SmartFry HAF-B6GREY1700",
+   "points": 1000,
+   "quantity": 19
+  },
+  "1534": {
+   "active_to": "2026-12-31",
+   "free": 13,
+   "image": "https://adamall.com/loyalty-media/1-1248-rewards-images/270/1797014944_Dolce%20Gusto%20Piccolo%20XS%20KP1A3110%20beli.jpg",
+   "name": "HR -  Dolce Gusto Piccolo XS KP1A3110 beli",
+   "points": 1000,
+   "quantity": 13
+  },
+  "1535": {
+   "active_to": "2026-12-31",
+   "free": 23,
+   "image": "https://adamall.com/loyalty-media/1-1249-rewards-images/270/1797015047_Parna%20stanica%20Heinner%20HIS-D30071X.jpg",
+   "name": "HR -  Parna stanica Heinner HIS-D30071X",
+   "points": 1500,
+   "quantity": 23
   }
  }
 }
