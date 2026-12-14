@@ -1,9 +1,13 @@
 name: Ada Mall loyalty monitor
 
+# GitHub zakazana pokretanja kasne (realno 1-5 sati izmedju pokretanja),
+# zato jedan posao radi ~5h40m i sam proverava sajt na svakih CHECK_EVERY sekundi.
+# Zakazano pokretanje svakog sata samo obezbedjuje da se sledeci posao
+# nadoveze cim se prethodni zavrsi (concurrency ih stavlja u red).
+
 on:
   schedule:
-    # na svakih 5 min, 24/7 (:03, :08, :13 ...)
-    - cron: "3-58/5 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch: {}   # dugme "Run workflow" za ručno pokretanje
 
 permissions:
@@ -12,6 +16,8 @@ permissions:
 
 env:
   LAST_DAY: "20261231"    # poslednji dan praćenja (bodovi ističu)
+  CHECK_EVERY: "60"       # sekundi između provera
+  RUN_MINUTES: "340"      # koliko dugo jedan posao radi (max 6h na GitHub-u)
 
 concurrency:
   group: loyalty-monitor
@@ -20,40 +26,36 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
     steps:
-      - name: Da li je praćenje završeno?
-        id: end
+      - uses: actions/checkout@v6
+
+      - name: Prati loyalty stranicu
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$(TZ=Europe/Belgrade date +%Y%m%d)" -gt "$LAST_DAY" ]; then
-            echo "Prošao je $LAST_DAY - praćenje se gasi."
-            gh workflow disable loyalty.yml --repo "${{ github.repository }}"
-            echo "done=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - uses: actions/checkout@v6
-        if: steps.end.outputs.done != 'true'
-
-      - name: Proveri loyalty stranicu
-        if: steps.end.outputs.done != 'true'
-        env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MIN_POINTS: "1000"
-          FAIL_ALERT_AFTER: "24"
-        run: python3 check_loyalty.py
-
-      - name: Sačuvaj stanje
-        if: always() && steps.end.outputs.done != 'true'
+          FAIL_ALERT_AFTER: "120"   # ~2 sata uzastopnih neuspeha -> jedno upozorenje
         run: |
           git config user.name  "loyalty-bot"
           git config user.email "loyalty-bot@users.noreply.github.com"
-          git add state.json || true
-          if ! git diff --cached --quiet; then
-            git commit -m "Stanje $(date -u +%F\ %H:%M)"
-            git push
-          fi
+          end=$(( SECONDS + RUN_MINUTES * 60 ))
+          while [ "$SECONDS" -lt "$end" ]; do
+            if [ "$(TZ=Europe/Belgrade date +%Y%m%d)" -gt "$LAST_DAY" ]; then
+              echo "Prošao je $LAST_DAY - praćenje se gasi."
+              gh workflow disable loyalty.yml --repo "${{ github.repository }}"
+              exit 0
+            fi
+            echo "== $(TZ=Europe/Belgrade date '+%d.%m. %H:%M:%S')"
+            python3 check_loyalty.py || true
+            git add state.json || true
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Stanje $(date -u +%F\ %H:%M)"
+              git pull -q --rebase -X theirs origin main || true
+              git push -q || echo "!! push nije uspeo, pokušava se sledeći put"
+            fi
+            sleep "$CHECK_EVERY"
+          done
