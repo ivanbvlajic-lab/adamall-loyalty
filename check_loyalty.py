@@ -2,7 +2,7 @@
 """
 Ada Mall Loyalty monitor.
 
-Na svakih ~30 min cita javni API loyalty programa Ada Mall-a, poredi sa prethodnim
+Na svakih ~5 min cita javni API loyalty programa Ada Mall-a, poredi sa prethodnim
 stanjem (state.json) i javlja ako se kod proizvoda od MIN_POINTS+ bodova:
   - pojavio NOVI proizvod, ili
   - povecao broj slobodnih komada (dopuna zaliha ili otkazana rezervacija).
@@ -40,7 +40,7 @@ MEDIA_BASE = "https://adamall.com/loyalty-media/"
 NTFY_URL = "https://ntfy.sh/"
 STATE_FILE = Path(__file__).with_name("state.json")
 MIN_POINTS = int(os.environ.get("MIN_POINTS", "1000"))
-FAIL_ALERT_AFTER = 4          # 4 uzastopna neuspeha (~2 sata) -> jedno upozorenje
+FAIL_ALERT_AFTER = int(os.environ.get("FAIL_ALERT_AFTER", "24"))  # uzastopnih neuspeha -> jedno upozorenje (24 x 5 min = ~2 sata)
 FETCH_ATTEMPTS = 3            # pokusaja u okviru jedne provere
 FETCH_RETRY_WAIT = 15         # sekundi izmedju pokusaja
 
@@ -261,10 +261,9 @@ def main() -> int:
         if fail_count == FAIL_ALERT_AFTER:
             send_mail(
                 "Ada Mall loyalty: provere ne uspevaju",
-                f"<p>Poslednje {FAIL_ALERT_AFTER} provere zaredom nisu uspele "
-                f"(oko {FAIL_ALERT_AFTER // 2} sata). Poslednja greška:</p>"
+                f"<p>Poslednjih {FAIL_ALERT_AFTER} provera zaredom nije uspelo. Poslednja greška:</p>"
                 f"<pre>{html.escape(repr(e))}</pre>"
-                "<p>Monitor nastavlja da pokušava na svakih 30 minuta. "
+                "<p>Monitor nastavlja da pokušava. "
                 "Novi mail o grešci stiže tek ako provere ponovo prorade pa opet stanu.</p>",
             )
             send_push({"title": "Ada Mall monitor: provere ne uspevaju",
