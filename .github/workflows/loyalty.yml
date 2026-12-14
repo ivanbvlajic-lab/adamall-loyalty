@@ -8,7 +8,12 @@ name: Ada Mall loyalty monitor
 on:
   schedule:
     - cron: "17 * * * *"
-  workflow_dispatch: {}   # dugme "Run workflow" za ručno pokretanje
+  workflow_dispatch:      # dugme "Run workflow" za ručno pokretanje
+    inputs:
+      test_push:
+        description: "Samo pošalji probno obaveštenje (ne pokreći praćenje)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write         # da sačuva state.json (prethodno stanje) u repo
@@ -20,7 +25,8 @@ env:
   RUN_MINUTES: "340"      # koliko dugo jedan posao radi (max 6h na GitHub-u)
 
 concurrency:
-  group: loyalty-monitor
+  # probno obaveštenje ide odvojeno, da ne čeka u redu iza praćenja
+  group: ${{ github.event.inputs.test_push == 'true' && 'loyalty-test' || 'loyalty-monitor' }}
   cancel-in-progress: false
 
 jobs:
@@ -30,13 +36,24 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Probno obaveštenje
+        if: github.event.inputs.test_push == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 check_loyalty.py --test-push
+
       - name: Prati loyalty stranicu
+        if: github.event.inputs.test_push != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MIN_POINTS: "1000"
           FAIL_ALERT_AFTER: "120"   # ~2 sata uzastopnih neuspeha -> jedno upozorenje
         run: |

@@ -222,17 +222,44 @@ def send_mail(subject: str, html_body: str) -> None:
 
 
 def send_push(msg: dict) -> None:
+    """Salje hitno obavestenje na sve podesene kanale (Telegram i/ili ntfy)."""
+    send_telegram(msg)
+    send_ntfy(msg)
+
+
+def send_telegram(msg: dict) -> None:
+    token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+    chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    if not token or not chat:
+        print(f"-- Telegram nije podešen - preskačem: {msg['title']}")
+        return
+    text = f"<b>{html.escape(msg['title'])}</b>\n{html.escape(msg.get('message', ''))}"
+    if msg.get("click"):
+        text += f'\n\n<a href="{html.escape(msg["click"])}">Otvori loyalty stranicu →</a>'
+    data = urllib.parse.urlencode({
+        "chat_id": chat, "text": text[:4000], "parse_mode": "HTML",
+        "disable_web_page_preview": "true",
+        "disable_notification": "false" if msg.get("priority", 3) >= 3 else "true",
+    }).encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=data)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            print(f"Telegram poslat ({resp.status}): {msg['title']}")
+    except Exception as e:  # obavestenje ne sme da obori proveru
+        print(f"!! Telegram nije uspeo: {e!r}")
+
+
+def send_ntfy(msg: dict) -> None:
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:
-        print(f"!! NTFY_TOPIC nije podešen - push nije poslat: {msg['title']}")
         return
     data = json.dumps({"topic": topic, **msg}).encode("utf-8")
     req = urllib.request.Request(NTFY_URL, data=data, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            print(f"Push poslat ({resp.status}): {msg['title']}")
-    except Exception as e:  # push ne sme da obori proveru
-        print(f"!! Push nije uspeo: {e!r}")
+            print(f"ntfy poslat ({resp.status}): {msg['title']}")
+    except Exception as e:
+        print(f"!! ntfy nije uspeo: {e!r}")
 
 
 # ---------------------------------------------------------------- state
@@ -313,4 +340,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--test-push" in sys.argv:
+        send_push({"title": "Test: Ada Mall monitor 🔔",
+                   "message": "Ako ovo vidiš kao obaveštenje na telefonu, sve radi.",
+                   "priority": 5, "click": PAGE_URL})
+        sys.exit(0)
     sys.exit(main())
