@@ -32,7 +32,9 @@ import urllib.parse
 import urllib.request
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 API_URL = "https://adamall.com/loyalty/api/v2/public/business/details/1/active-program"
 PAGE_URL = "https://adamall.com/loyalty/"
@@ -41,6 +43,7 @@ NTFY_URL = "https://ntfy.sh/"
 STATE_FILE = Path(__file__).with_name("state.json")
 MIN_POINTS = int(os.environ.get("MIN_POINTS", "1000"))
 FAIL_ALERT_AFTER = int(os.environ.get("FAIL_ALERT_AFTER", "24"))  # uzastopnih neuspeha -> jedno upozorenje (24 x 5 min = ~2 sata)
+HEARTBEAT_HOUR = int(os.environ.get("HEARTBEAT_HOUR", "9"))  # jutarnji push "monitor radi" (beogradsko vreme)
 FETCH_ATTEMPTS = 3            # pokusaja u okviru jedne provere
 FETCH_RETRY_WAIT = 15         # sekundi izmedju pokusaja
 
@@ -239,12 +242,29 @@ def load_state() -> dict | None:
     return json.loads(STATE_FILE.read_text("utf-8"))
 
 
-def save_state(products: dict, fail_count: int) -> None:
+def save_state(products: dict, fail_count: int, hb_date: str = "") -> None:
     STATE_FILE.write_text(
-        json.dumps({"fail_count": fail_count, "products": products},
+        json.dumps({"fail_count": fail_count, "hb_date": hb_date, "products": products},
                    ensure_ascii=False, indent=1, sort_keys=True) + "\n",
         "utf-8",
     )
+
+
+# ---------------------------------------------------------------- heartbeat
+def heartbeat(hb_date: str, products: dict) -> str:
+    """Jednom dnevno, od HEARTBEAT_HOUR h, push da monitor radi. Vraca novi hb_date."""
+    now = datetime.now(ZoneInfo("Europe/Belgrade"))
+    today = now.strftime("%Y-%m-%d")
+    if hb_date == today or now.hour < HEARTBEAT_HOUR:
+        return hb_date
+    avail = sorted((p for p in products.values() if p["free"] > 0), key=lambda x: -x["points"])
+    lines = [f'{p["name"]} — {fmt_pts(p["points"])} b. — {p["free"]} kom.' for p in avail]
+    body = (f"Poslednja provera {now:%H:%M} – OK.\n"
+            + ("Dostupno (1000+):\n" + "\n".join(lines) if lines
+               else "Od 1000+ bodova trenutno ništa nije dostupno."))
+    send_push({"title": "Ada Mall monitor radi ✅", "message": body[:1000],
+               "priority": 3, "tags": ["white_check_mark"], "click": PAGE_URL})
+    return today
 
 
 # ---------------------------------------------------------------- main
@@ -252,6 +272,7 @@ def main() -> int:
     state = load_state()
     old_products = (state or {}).get("products", {})
     fail_count = int((state or {}).get("fail_count", 0))
+    hb_date = (state or {}).get("hb_date", "")
 
     try:
         products = parse_products(fetch_program())
@@ -270,7 +291,7 @@ def main() -> int:
                        "message": f"{FAIL_ALERT_AFTER} neuspeha zaredom: {e!r}"[:300],
                        "priority": 3, "tags": ["warning"]})
         if state is not None:
-            save_state(old_products, fail_count)
+            save_state(old_products, fail_count, hb_date)  # jutarnji push ceka prvu uspesnu proveru
         return 0  # privremena greska - ne obara workflow (nema GitHub "failed" mailova)
 
     if state is None:
@@ -286,7 +307,8 @@ def main() -> int:
         else:
             print("Nema promena.")
 
-    save_state(products, 0)
+    hb_date = heartbeat(hb_date, products)
+    save_state(products, 0, hb_date)
     return 0
 
 
