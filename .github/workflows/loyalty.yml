@@ -54,7 +54,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          MIN_POINTS: "1000"
+          MIN_POINTS: "800"
           FAIL_ALERT_AFTER: "120"   # ~2 sata uzastopnih neuspeha -> jedno upozorenje
         run: |
           git config user.name  "loyalty-bot"

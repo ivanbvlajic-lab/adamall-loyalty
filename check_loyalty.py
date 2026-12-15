@@ -118,7 +118,7 @@ def diff(old: dict, new: dict) -> tuple[list, list]:
         prev = old.get(pid)
         if prev is None:
             new_items.append(p)
-        elif p["free"] > prev.get("free", 0):
+        elif p["free"] > 0 and prev.get("free", 0) == 0:  # bio rasprodat, sad ima
             restocked.append({**p, "prev_free": prev.get("free", 0)})
     key = lambda x: (-x["points"], x["name"])
     return sorted(new_items, key=key), sorted(restocked, key=key)

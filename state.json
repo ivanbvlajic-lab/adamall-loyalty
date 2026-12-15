@@ -26,6 +26,14 @@
    "points": 1500,
    "quantity": 1
   },
+  "1492": {
+   "active_to": "2026-12-31",
+   "free": 176,
+   "image": "https://adamall.com/loyalty-media/1-1209-rewards-images/270/1772537870_Gambitt%20Drveni%20%C3%85%20ah.jpg",
+   "name": "Gambitt Šah (plastične figurice - kartonska tabla)",
+   "points": 800,
+   "quantity": 200
+  },
   "1495": {
    "active_to": "2026-12-31",
    "free": 0,
@@ -130,6 +138,14 @@
    "points": 2500,
    "quantity": 7
   },
+  "1511": {
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1227-rewards-images/270/1780401357_ELECTROLUX%20E5SI2-2AM%20care%20500%20Aqua%20Mint%20Pegla.jpg",
+   "name": "ELECTROLUX E5SI2-2AM care 500 Aqua Mint Pegla",
+   "points": 900,
+   "quantity": 10
+  },
   "1513": {
    "active_to": "2026-12-31",
    "free": 0,
@@ -162,12 +178,28 @@
    "points": 4000,
    "quantity": 1
   },
+  "1521": {
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1237-rewards-images/270/1788854451_40874%20Tablet%20OSCAL%20Pad%2050%20Kids%2010.1%20HDA133P%20QC2%2B4GB64GB5100mAhWi-Fi8MPBlu.jpg",
+   "name": "40874 Tablet OSCAL Pad 50 Kids 10.1 HD/A133P QC/2+4GB/64GB/5100mAh/Wi-Fi/8MP/Blu",
+   "points": 900,
+   "quantity": 10
+  },
   "1522": {
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1238-rewards-images/270/1790168953_IROBOT%20Roomba%20Combo%20705%2B%20black.jpg",
    "name": "IROBOT Roomba Combo 705+ black",
    "points": 1500,
+   "quantity": 1
+  },
+  "1525": {
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1211-rewards-images/270/1773049713_Elektri%C3%84ni%20bokal%20sa%20filterom%20za%20%C3%84aj%20HEINNER%20HEK-TF2200GBK.jpg",
+   "name": "Električni bokal sa filterom za čaj HEINNER HEK-TF2200GBK",
+   "points": 900,
    "quantity": 1
   },
   "1526": {
@@ -209,6 +241,14 @@
    "name": "HR -  Prečišćivač HEINNER HPA-488WIFI RE",
    "points": 1300,
    "quantity": 3
+  },
+  "1532": {
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1246-rewards-images/270/1797014738_Vertikalna%20pegla%20za%20odec%C3%8Cu%20Heinner%20HGS-1400RD.jpg",
+   "name": "HR -  Vertikalna pegla za odeću Heinner HGS-1400RD",
+   "points": 900,
+   "quantity": 19
   },
   "1533": {
    "active_to": "2026-12-31",
