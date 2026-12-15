@@ -104,12 +104,17 @@ def parse_products(program: dict) -> dict:
             "quantity": int(r.get("quantity") or 0),
             "free": int(r.get("quantityFree") or 0),
             "active_to": (r.get("activeTo") or "")[:10],
+            "active_from": (r.get("activeFrom") or "")[:10],
             "image": thumb_url(r),
         }
     return out
 
 
 # ---------------------------------------------------------------- diff
+RECENT_FROM = (datetime.now(ZoneInfo("Europe/Belgrade")).date().fromordinal(
+    datetime.now(ZoneInfo("Europe/Belgrade")).date().toordinal() - 3)).isoformat()
+
+
 def diff(old: dict, new: dict) -> tuple[list, list]:
     new_items, restocked = [], []
     for pid, p in new.items():
@@ -117,7 +122,10 @@ def diff(old: dict, new: dict) -> tuple[list, list]:
             continue
         prev = old.get(pid)
         if prev is None:
-            new_items.append(p)
+            # Proizvod koji ne znamo: javi kao NOV samo ako je stvarno skoro dodat
+            # (npr. posle promene praga ne prijavljuj stare proizvode kao nove).
+            if (p.get("active_from") or "9999") >= RECENT_FROM:  # bez datuma -> tretiraj kao nov
+                new_items.append(p)
         elif p["free"] > 0 and prev.get("free", 0) == 0:  # bio rasprodat, sad ima
             restocked.append({**p, "prev_free": prev.get("free", 0)})
     key = lambda x: (-x["points"], x["name"])
