@@ -3,6 +3,7 @@
  "hb_date": "2026-12-15",
  "products": {
   "1479": {
+   "active_from": "2026-01-19",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1196-rewards-images/270/1768828973_Aparat%20za%20kafu%20HEINNER%20GENESIS%20HEMA-D20D%20GREY%20-%20sivi.jpg",
@@ -11,6 +12,7 @@
    "quantity": 4
   },
   "1480": {
+   "active_from": "2026-01-19",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1197-rewards-images/270/1768829246_APPLE%20iPhone%2015%20Plus%206128GB%20Black%20MU0Y3SXA%20%20-%20crni.jpg",
@@ -19,6 +21,7 @@
    "quantity": 6
   },
   "1483": {
+   "active_from": "2026-01-19",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1200-rewards-images/270/1768830782_Beli%20Nespresso%20Vertuo%20PoP%20GCV2%20EU.jpg",
@@ -27,14 +30,16 @@
    "quantity": 1
   },
   "1492": {
+   "active_from": "2026-03-03",
    "active_to": "2026-12-31",
    "free": 176,
-   "image": "https://adamall.com/loyalty-media/1-1209-rewards-images/270/1772537870_Gambitt%20Drveni%20%C3%85%20ah.jpg",
+   "image": "https://adamall.com/loyalty-media/1-1209-rewards-images/270/1772537870_Gambitt%20Drveni%20%C3%85%C2%A0ah.jpg",
    "name": "Gambitt Šah (plastične figurice - kartonska tabla)",
    "points": 800,
    "quantity": 200
   },
   "1495": {
+   "active_from": "2026-03-09",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1212-rewards-images/270/1773050007_PHILIPS%20Lumea%209900%20IPL%20Epilator%20BRI97700.jpg",
@@ -43,6 +48,7 @@
    "quantity": 9
   },
   "1497": {
+   "active_from": "2026-03-09",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1214-rewards-images/270/1773050514_Philips%20GC968280%20Parna%20stanica%20sa%20T-ionicGlide%20grejnom%20plo%C3%84%C2%8Dom.jpg",
@@ -51,6 +57,7 @@
    "quantity": 3
   },
   "1498": {
+   "active_from": "2026-03-09",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1215-rewards-images/270/1773050818_Samsung%20UE43U8072FUXXH%20uhd%204K%20Televizor.jpg",
@@ -59,6 +66,7 @@
    "quantity": 6
   },
   "1500": {
+   "active_from": "2026-04-02",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1217-rewards-images/270/1775136745_Planetarni%20mikser%20Heinner%20HPM-1500XMC-V2%20-%20Kuhinjski%20Robot.jpg",
@@ -67,6 +75,7 @@
    "quantity": 15
   },
   "1501": {
+   "active_from": "2026-04-02",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1218-rewards-images/270/1775136855_Apple%20iPhone%2016%20128GB%20-%20Black.jpg",
@@ -75,6 +84,7 @@
    "quantity": 9
   },
   "1502": {
+   "active_from": "2026-04-02",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1219-rewards-images/270/1775137000_XIAOMI%20Redmi%2014C%206128.jpg",
@@ -83,6 +93,7 @@
    "quantity": 5
   },
   "1504": {
+   "active_from": "2026-04-02",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1221-rewards-images/270/1775137558_SM-XllONZAAEUB%20TABB%20Samsung%20Galaxy%20Tab%20A9%2064GB%20Wi-Fi%20DE%20graphite.jpg",
@@ -91,6 +102,7 @@
    "quantity": 15
   },
   "1505": {
+   "active_from": "2026-04-02",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1220-rewards-images/270/1775138531_Nespresso%20Vertuo%20POP%20aparat%20za%20kafu.jpg",
@@ -99,6 +111,7 @@
    "quantity": 10
   },
   "1506": {
+   "active_from": "2026-05-05",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1222-rewards-images/270/1777981540_Philips%20HR253400%20je%20ru%C3%84%C2%8Dni%20blender.jpg",
@@ -107,6 +120,7 @@
    "quantity": 19
   },
   "1507": {
+   "active_from": "2026-05-05",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1223-rewards-images/270/1777981657_SAMSUNG%20Galaxy%20A36%206128GB%205G.jpg",
@@ -115,6 +129,7 @@
    "quantity": 15
   },
   "1508": {
+   "active_from": "2026-05-05",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1224-rewards-images/270/1777981784_XIAOMI%20Redmi%20Note%2014%20PRO%208256GB.jpg",
@@ -123,6 +138,7 @@
    "quantity": 15
   },
   "1509": {
+   "active_from": "2026-05-05",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1225-rewards-images/270/1777981987_HEINNER%20Parna%20stanica%20za%20peglanje%20Tullype%207%20HIS-D3007IX.jpg",
@@ -131,6 +147,7 @@
    "quantity": 6
   },
   "1510": {
+   "active_from": "2026-05-05",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1226-rewards-images/270/1777982128_Automatska%20espresso%20ma%C3%85%C2%A1ina%20HEINNER%20Buongiorno%20HEMA-D20DBK.jpg",
@@ -139,6 +156,7 @@
    "quantity": 7
   },
   "1511": {
+   "active_from": "2026-06-02",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1227-rewards-images/270/1780401357_ELECTROLUX%20E5SI2-2AM%20care%20500%20Aqua%20Mint%20Pegla.jpg",
@@ -147,6 +165,7 @@
    "quantity": 10
   },
   "1513": {
+   "active_from": "2026-06-24",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1229-rewards-images/270/1782286944_HEINNER%20%20VertiGo%20HSVC-MBD25.9S%20-%20%C3%85%C2%A0tapni%20usisiva%C3%84%C2%8D.jpg",
@@ -155,6 +174,7 @@
    "quantity": 12
   },
   "1514": {
+   "active_from": "2026-06-24",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1230-rewards-images/270/1782287227_HEINNER%20%20HSF-Kl000DCWP%20Sokovnik%20Heinner%20PearlWhite.jpg",
@@ -163,6 +183,7 @@
    "quantity": 12
   },
   "1519": {
+   "active_from": "2026-09-08",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1235-rewards-images/270/1788854214_HEINNER%20HPA-488WIFI%20Pre%C3%84%C2%8Di%C3%85%C2%A1%C3%84%C2%87iva%C3%84%C2%8D%20vazduha%20Forest%20Breeze%20Sense%20488%20H.jpg",
@@ -171,6 +192,7 @@
    "quantity": 5
   },
   "1520": {
+   "active_from": "2026-09-08",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1236-rewards-images/270/1788854343_44823%20NB%20HP%20ProBook%20460%20Gll%20Ultra%205%20125U.jpg",
@@ -179,6 +201,7 @@
    "quantity": 1
   },
   "1521": {
+   "active_from": "2026-09-08",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1237-rewards-images/270/1788854451_40874%20Tablet%20OSCAL%20Pad%2050%20Kids%2010.1%20HDA133P%20QC2%2B4GB64GB5100mAhWi-Fi8MPBlu.jpg",
@@ -187,6 +210,7 @@
    "quantity": 10
   },
   "1522": {
+   "active_from": "2026-09-23",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1238-rewards-images/270/1790168953_IROBOT%20Roomba%20Combo%20705%2B%20black.jpg",
@@ -195,14 +219,16 @@
    "quantity": 1
   },
   "1525": {
+   "active_from": "2026-12-04",
    "active_to": "2026-12-31",
    "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1211-rewards-images/270/1773049713_Elektri%C3%84ni%20bokal%20sa%20filterom%20za%20%C3%84aj%20HEINNER%20HEK-TF2200GBK.jpg",
+   "image": "https://adamall.com/loyalty-media/1-1211-rewards-images/270/1773049713_Elektri%C3%84%C2%8Dni%20bokal%20sa%20filterom%20za%20%C3%84%C2%8Daj%20HEINNER%20HEK-TF2200GBK.jpg",
    "name": "Električni bokal sa filterom za čaj HEINNER HEK-TF2200GBK",
    "points": 900,
    "quantity": 1
   },
   "1526": {
+   "active_from": "2026-12-04",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1228-rewards-images/270/1780401633_Heinner%20HI-Robo%20HRVC-M33WH%20-%20Robot%20usisiva%C3%84%C2%8D.jpg",
@@ -211,6 +237,7 @@
    "quantity": 5
   },
   "1527": {
+   "active_from": "2026-12-04",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1241-rewards-images/270/1796389164_Sony%20PlayStation%205%20Slim%20Digital%20Edition%20black%20white.jpg",
@@ -219,6 +246,7 @@
    "quantity": 3
   },
   "1528": {
+   "active_from": "2026-12-08",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1242-rewards-images/270/1796729568_Odeon%20vaucer.jpg",
@@ -227,6 +255,7 @@
    "quantity": 1
   },
   "1529": {
+   "active_from": "2026-12-08",
    "active_to": "2026-12-31",
    "free": 19,
    "image": "https://adamall.com/loyalty-media/1-1243-rewards-images/270/1796732047_Under%20Armour%20Vaucer%2022x%2010.000%20-%2008.12.2026%20%2836kom%29.jpg",
@@ -235,6 +264,7 @@
    "quantity": 22
   },
   "1531": {
+   "active_from": "2026-12-14",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1245-rewards-images/270/1797014643_Pre%C3%84%C2%8Di%C3%85%C2%A1%C3%84%C2%87iva%C3%84%C2%8D%20HEINNER%20HPA-488WIFI%20RE.jpg",
@@ -243,14 +273,16 @@
    "quantity": 3
   },
   "1532": {
+   "active_from": "2026-12-14",
    "active_to": "2026-12-31",
    "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1246-rewards-images/270/1797014738_Vertikalna%20pegla%20za%20odec%C3%8Cu%20Heinner%20HGS-1400RD.jpg",
-   "name": "HR -  Vertikalna pegla za odeću Heinner HGS-1400RD",
+   "image": "https://adamall.com/loyalty-media/1-1246-rewards-images/270/1797014738_Vertikalna%20pegla%20za%20odec%C3%8C%C2%81u%20Heinner%20HGS-1400RD.jpg",
+   "name": "HR -  Vertikalna pegla za odeću Heinner HGS-1400RD",
    "points": 900,
    "quantity": 19
   },
   "1533": {
+   "active_from": "2026-12-14",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1247-rewards-images/270/1797246610_Friteza%20na%20vruc%C3%8C%C2%81i%20vazduh%20Heinner%20SmartFry%20HAF-B6GREY1700.jpg",
@@ -259,6 +291,7 @@
    "quantity": 19
   },
   "1534": {
+   "active_from": "2026-12-14",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1248-rewards-images/270/1797014944_Dolce%20Gusto%20Piccolo%20XS%20KP1A3110%20beli.jpg",
@@ -267,6 +300,7 @@
    "quantity": 13
   },
   "1535": {
+   "active_from": "2026-12-14",
    "active_to": "2026-12-31",
    "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1249-rewards-images/270/1797015047_Parna%20stanica%20Heinner%20HIS-D30071X.jpg",
