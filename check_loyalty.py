@@ -44,7 +44,7 @@ STATE_FILE = Path(__file__).with_name("state.json")
 MIN_POINTS = int(os.environ.get("MIN_POINTS", "1000"))
 FAIL_ALERT_AFTER = int(os.environ.get("FAIL_ALERT_AFTER", "24"))  # uzastopnih neuspeha -> jedno upozorenje (24 x 5 min = ~2 sata)
 HEARTBEAT_HOUR = int(os.environ.get("HEARTBEAT_HOUR", "9"))  # jutarnji push "monitor radi" (beogradsko vreme)
-FETCH_ATTEMPTS = 3            # pokusaja u okviru jedne provere
+FETCH_ATTEMPTS = 1            # pokusaja u okviru jedne provere
 FETCH_RETRY_WAIT = 15         # sekundi izmedju pokusaja
 
 HEADERS = {

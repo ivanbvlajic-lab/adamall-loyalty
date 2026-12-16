@@ -25,7 +25,7 @@ permissions:
 
 env:
   LAST_DAY: "20261231"    # poslednji dan praćenja (bodovi ističu)
-  CHECK_EVERY: "60"       # sekundi između provera
+  CHECK_EVERY: "180"      # sekundi između provera (3 min, da ne opterećujemo sajt)
   RUN_MINUTES: "340"      # koliko dugo jedan posao radi (max 6h na GitHub-u)
 
 concurrency:
@@ -68,7 +68,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MIN_POINTS: "800"
-          FAIL_ALERT_AFTER: "120"   # ~2 sata uzastopnih neuspeha -> jedno upozorenje
+          FAIL_ALERT_AFTER: "40"    # ~2 sata uzastopnih neuspeha (40 x 3 min) -> jedno upozorenje
         run: |
           git config user.name  "loyalty-bot"
           git config user.email "loyalty-bot@users.noreply.github.com"
