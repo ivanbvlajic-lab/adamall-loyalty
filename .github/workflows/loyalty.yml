@@ -1,7 +1,7 @@
 name: Ada Mall loyalty monitor
 
 # GitHub zakazana pokretanja kasne (realno 1-5 sati izmedju pokretanja),
-# zato jedan posao radi ~5h40m i sam proverava sajt na svakih CHECK_EVERY sekundi.
+# zato jedan posao radi ~2h i sam proverava sajt na svakih CHECK_EVERY sekundi.
 # Zakazano pokretanje svakog sata samo obezbedjuje da se sledeci posao
 # nadoveze cim se prethodni zavrsi (concurrency ih stavlja u red).
 
@@ -26,7 +26,7 @@ permissions:
 env:
   LAST_DAY: "20261231"    # poslednji dan praćenja (bodovi ističu)
   CHECK_EVERY: "180"      # sekundi između provera (3 min, da ne opterećujemo sajt)
-  RUN_MINUTES: "340"      # koliko dugo jedan posao radi (max 6h na GitHub-u)
+  RUN_MINUTES: "120"      # koliko dugo jedan posao radi (2h; ako server bude blokiran, rupa je najviše ~2h)
 
 concurrency:
   # probno obaveštenje ide odvojeno, da ne čeka u redu iza praćenja
@@ -36,7 +36,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 135
     steps:
       - uses: actions/checkout@v6
 
