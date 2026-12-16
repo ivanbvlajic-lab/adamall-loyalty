@@ -14,6 +14,10 @@ on:
         description: "Samo pošalji probno obaveštenje (ne pokreći praćenje)"
         type: boolean
         default: false
+      probe:
+        description: "Samo proveri da li sajt odgovara GitHub serveru (dijagnostika)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write         # da sačuva state.json (prethodno stanje) u repo
@@ -26,7 +30,7 @@ env:
 
 concurrency:
   # probno obaveštenje ide odvojeno, da ne čeka u redu iza praćenja
-  group: ${{ github.event.inputs.test_push == 'true' && 'loyalty-test' || 'loyalty-monitor' }}
+  group: ${{ (github.event.inputs.test_push == 'true' || github.event.inputs.probe == 'true') && format('loyalty-test-{0}', github.run_id) || 'loyalty-monitor' }}
   cancel-in-progress: false
 
 jobs:
@@ -35,6 +39,15 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v6
+
+      - name: Dijagnostika - da li sajt odgovara
+        if: github.event.inputs.probe == 'true'
+        run: |
+          echo "IP runnera: $(curl -s https://api.ipify.org)"
+          for ua in "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" "curl/8"; do
+            code=$(curl -s -o /tmp/r -w "%{http_code}" -A "$ua" -H "Referer: https://adamall.com/loyalty/" https://adamall.com/loyalty/api/v2/public/business/details/1/active-program)
+            echo "UA=[$ua] -> HTTP $code, $(head -c 120 /tmp/r | tr -d '\n')"
+          done
 
       - name: Probno obaveštenje
         if: github.event.inputs.test_push == 'true'
@@ -45,7 +58,7 @@ jobs:
         run: python3 check_loyalty.py --test-push
 
       - name: Prati loyalty stranicu
-        if: github.event.inputs.test_push != 'true'
+        if: github.event.inputs.test_push != 'true' && github.event.inputs.probe != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
