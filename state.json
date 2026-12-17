@@ -275,7 +275,7 @@
   "1532": {
    "active_from": "2026-12-14",
    "active_to": "2026-12-31",
-   "free": 0,
+   "free": 4,
    "image": "https://adamall.com/loyalty-media/1-1246-rewards-images/270/1797014738_Vertikalna%20pegla%20za%20odec%C3%8C%C2%81u%20Heinner%20HGS-1400RD.jpg",
    "name": "HR -  Vertikalna pegla za odeću Heinner HGS-1400RD",
    "points": 900,
@@ -284,7 +284,7 @@
   "1533": {
    "active_from": "2026-12-14",
    "active_to": "2026-12-31",
-   "free": 0,
+   "free": 5,
    "image": "https://adamall.com/loyalty-media/1-1247-rewards-images/270/1797246610_Friteza%20na%20vruc%C3%8C%C2%81i%20vazduh%20Heinner%20SmartFry%20HAF-B6GREY1700.jpg",
    "name": "HR -  Friteza na vrući vazduh Heinner SmartFry HAF-B6GREY1700",
    "points": 1000,
@@ -302,11 +302,38 @@
   "1535": {
    "active_from": "2026-12-14",
    "active_to": "2026-12-31",
-   "free": 0,
+   "free": 2,
    "image": "https://adamall.com/loyalty-media/1-1249-rewards-images/270/1797015047_Parna%20stanica%20Heinner%20HIS-D30071X.jpg",
    "name": "HR -  Parna stanica Heinner HIS-D30071X",
    "points": 1500,
    "quantity": 23
+  },
+  "1536": {
+   "active_from": "2026-12-18",
+   "active_to": "2026-12-31",
+   "free": 9,
+   "image": "https://adamall.com/loyalty-media/1-1250-rewards-images/270/1797514073_Pegla%20na%20paru%20Heinner%20RedFether%20HSI-2400RD.jpg",
+   "name": "HR -  Pegla na paru Heinner RedFether HSI-2400RD",
+   "points": 800,
+   "quantity": 9
+  },
+  "1538": {
+   "active_from": "2026-12-18",
+   "active_to": "2026-12-31",
+   "free": 10,
+   "image": "https://adamall.com/loyalty-media/1-1252-rewards-images/270/1797514287_Kuhinjski%20robot%20Heinner%20hpm-1500xmc-v2.jpg",
+   "name": "HR -  Kuhinjski robot Heinner hpm-1500xmc-v2",
+   "points": 1500,
+   "quantity": 10
+  },
+  "1539": {
+   "active_from": "2026-12-18",
+   "active_to": "2026-12-31",
+   "free": 17,
+   "image": "https://adamall.com/loyalty-media/1-1253-rewards-images/270/1797515085_Friteza%20na%20vruc%C3%8C%C2%81i%20vazduh%20Heinner%20SmartFry%20HAF-B6GREY1700.jpg",
+   "name": "HR -  Friteza na vrući zrak Heinner SmartFry HAF-B6WH1700",
+   "points": 1000,
+   "quantity": 17
   }
  }
 }
