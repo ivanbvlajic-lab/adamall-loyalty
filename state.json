@@ -311,7 +311,7 @@
   "1536": {
    "active_from": "2026-12-18",
    "active_to": "2026-12-31",
-   "free": 2,
+   "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1250-rewards-images/270/1797514073_Pegla%20na%20paru%20Heinner%20RedFether%20HSI-2400RD.jpg",
    "name": "HR -  Pegla na paru Heinner RedFether HSI-2400RD",
    "points": 800,
@@ -329,7 +329,7 @@
   "1539": {
    "active_from": "2026-12-18",
    "active_to": "2026-12-31",
-   "free": 4,
+   "free": 3,
    "image": "https://adamall.com/loyalty-media/1-1253-rewards-images/270/1797515085_Friteza%20na%20vruc%C3%8C%C2%81i%20vazduh%20Heinner%20SmartFry%20HAF-B6GREY1700.jpg",
    "name": "HR -  Friteza na vrući zrak Heinner SmartFry HAF-B6WH1700",
    "points": 1000,
