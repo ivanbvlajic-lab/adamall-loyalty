@@ -302,7 +302,7 @@
   "1535": {
    "active_from": "2026-12-14",
    "active_to": "2026-12-31",
-   "free": 1,
+   "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1249-rewards-images/270/1797015047_Parna%20stanica%20Heinner%20HIS-D30071X.jpg",
    "name": "HR -  Parna stanica Heinner HIS-D30071X",
    "points": 1500,
@@ -329,7 +329,7 @@
   "1539": {
    "active_from": "2026-12-18",
    "active_to": "2026-12-31",
-   "free": 12,
+   "free": 11,
    "image": "https://adamall.com/loyalty-media/1-1253-rewards-images/270/1797515085_Friteza%20na%20vruc%C3%8C%C2%81i%20vazduh%20Heinner%20SmartFry%20HAF-B6GREY1700.jpg",
    "name": "HR -  Friteza na vrući zrak Heinner SmartFry HAF-B6WH1700",
    "points": 1000,
