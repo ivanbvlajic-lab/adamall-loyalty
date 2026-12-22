@@ -1,6 +1,6 @@
 {
  "fail_count": 0,
- "hb_date": "2026-12-21",
+ "hb_date": "2026-12-22",
  "products": {
   "1479": {
    "active_from": "2026-01-19",
@@ -311,7 +311,7 @@
   "1536": {
    "active_from": "2026-12-18",
    "active_to": "2026-12-31",
-   "free": 1,
+   "free": 0,
    "image": "https://adamall.com/loyalty-media/1-1250-rewards-images/270/1797514073_Pegla%20na%20paru%20Heinner%20RedFether%20HSI-2400RD.jpg",
    "name": "HR -  Pegla na paru Heinner RedFether HSI-2400RD",
    "points": 800,
@@ -338,7 +338,7 @@
   "1541": {
    "active_from": "2026-12-22",
    "active_to": "2026-12-31",
-   "free": 59,
+   "free": 55,
    "image": "https://adamall.com/loyalty-media/1-1255-rewards-images/270/1797848308_Elektri%C3%84%C2%8Dni%20grill%20Heinner%20HEG-K2000SS.jpg",
    "name": "HR -  Električni grill Heinner HEG-K2000SS",
    "points": 900,
@@ -347,7 +347,7 @@
   "1542": {
    "active_from": "2026-12-22",
    "active_to": "2026-12-31",
-   "free": 19,
+   "free": 16,
    "image": "https://adamall.com/loyalty-media/1-1256-rewards-images/270/1797848406_TV%20LED%2032%20DIAMANT%20HD-SMART%2032HL4331HC%20RE.jpg",
    "name": "HR -  TV LED 32\" DIAMANT HD-SMART 32HL4331H/C RE",
    "points": 1800,
@@ -356,7 +356,7 @@
   "1543": {
    "active_from": "2026-12-22",
    "active_to": "2026-12-31",
-   "free": 53,
+   "free": 51,
    "image": "https://adamall.com/loyalty-media/1-1257-rewards-images/270/1797848509_Aparat%20za%20agrume%20Heinner%20Limme%20300%20C300SS.jpg",
    "name": "HR -  Aparat za agrume Heinner Limme 300 C300SS",
    "points": 800,
