@@ -317,15 +317,6 @@
    "points": 800,
    "quantity": 9
   },
-  "1538": {
-   "active_from": "2026-12-18",
-   "active_to": "2026-12-31",
-   "free": 0,
-   "image": "https://adamall.com/loyalty-media/1-1252-rewards-images/270/1797514287_Kuhinjski%20robot%20Heinner%20hpm-1500xmc-v2.jpg",
-   "name": "HR -  Kuhinjski robot Heinner hpm-1500xmc-v2",
-   "points": 1500,
-   "quantity": 10
-  },
   "1539": {
    "active_from": "2026-12-18",
    "active_to": "2026-12-31",
@@ -356,7 +347,7 @@
   "1543": {
    "active_from": "2026-12-22",
    "active_to": "2026-12-31",
-   "free": 34,
+   "free": 27,
    "image": "https://adamall.com/loyalty-media/1-1257-rewards-images/270/1797848509_Aparat%20za%20agrume%20Heinner%20Limme%20300%20C300SS.jpg",
    "name": "HR -  Aparat za agrume Heinner Limme 300 C300SS",
    "points": 800,
