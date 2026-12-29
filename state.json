@@ -20,6 +20,15 @@
    "points": 3500,
    "quantity": 6
   },
+  "1482": {
+   "active_from": "2026-01-19",
+   "active_to": "2026-12-31",
+   "free": 365,
+   "image": "https://adamall.com/loyalty-media/1-1199-rewards-images/270/1769456969_Termos%20Flow%20500ml.jpg",
+   "name": "Termos Flow 500ml",
+   "points": 750,
+   "quantity": 450
+  },
   "1483": {
    "active_from": "2026-01-19",
    "active_to": "2026-12-31",
@@ -32,7 +41,7 @@
   "1492": {
    "active_from": "2026-03-03",
    "active_to": "2026-12-31",
-   "free": 166,
+   "free": 165,
    "image": "https://adamall.com/loyalty-media/1-1209-rewards-images/270/1772537870_Gambitt%20Drveni%20%C3%85%C2%A0ah.jpg",
    "name": "Gambitt Šah (plastične figurice - kartonska tabla)",
    "points": 800,
@@ -308,6 +317,15 @@
    "points": 800,
    "quantity": 9
   },
+  "1537": {
+   "active_from": "2026-12-18",
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1251-rewards-images/270/1797514189_Fen%20za%20kosu%20Philips%20BHD%20321-50.jpg",
+   "name": "HR -  Fen za kosu Philips BHD 321/50",
+   "points": 700,
+   "quantity": 25
+  },
   "1539": {
    "active_from": "2026-12-18",
    "active_to": "2026-12-31",
@@ -316,6 +334,15 @@
    "name": "HR -  Friteza na vrući zrak Heinner SmartFry HAF-B6WH1700",
    "points": 1000,
    "quantity": 17
+  },
+  "1540": {
+   "active_from": "2026-12-18",
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1254-rewards-images/270/1797515210_Mikser%20HEINNER%20HM-300GR.jpg",
+   "name": "HR -  Mikser HEINNER HM-300GR",
+   "points": 700,
+   "quantity": 38
   },
   "1541": {
    "active_from": "2026-12-22",
@@ -343,6 +370,15 @@
    "name": "HR -  Aparat za agrume Heinner Limme 300 C300SS",
    "points": 800,
    "quantity": 54
+  },
+  "1544": {
+   "active_from": "2026-12-22",
+   "active_to": "2026-12-31",
+   "free": 0,
+   "image": "https://adamall.com/loyalty-media/1-1258-rewards-images/270/1797848607_Elektri%C3%84%C2%8Dno%20kuvalo%20HEINNER%20HEK-TF18GX.jpg",
+   "name": "HR -  Električno kuvalo HEINNER HEK-TF18GX",
+   "points": 700,
+   "quantity": 21
   },
   "1545": {
    "active_from": "2026-12-29",
